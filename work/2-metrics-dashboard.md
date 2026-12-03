@@ -150,10 +150,10 @@ Nhóm chạy một phiên AI hoàn toàn độc lập (model Gemini Flash, ngữ
 - **Video (Biểu đồ B1 — Đường drop-off theo 0%–100% độ dài):** Rơi dựng đứng từ **100% → 53,3%** ngay trong **10% đầu tiên** (40,4% cặp mở video có 0 giây phát: 1.186 ca chỉ có `video_opened`, 769 ca flush rỗng). Nhưng từ mốc 10% trở đi đường rất phẳng: **80,0%** nhóm vượt qua mốc 10% xem trọn ≥ 80% video!
 - **Trợ giảng AI (Biểu đồ B2 — Scatter vị trí trong bài × ngày học, tách Tự viết vs. Bấm nút):** Trong `1.310` tin có tọa độ mốc giây (`06/10–30/11`), tin nhắn dồn đặc ở **Ngày 1–4 (60,5% = 792/1.310 tin)** và trong **5 phút đầu** bài giảng; tin bấm nút chiếm tới **36,3%** (475/1.310 tin có tọa độ; 32,3% toàn bộ 1.614 tin).
 - **Sổ hiểu bài (Biểu đồ B3 — Phễu theo ngày từ ra mắt `17/11–30/11`):** Phễu rơi mạnh **77,7%** từ bước Mở (112 người) sang Viết (25 người), nhưng nhóm đã viết lại bám sâu (16/25 người = **64%** sửa và nhờ Snoop nhận xét ≥ 2 lần, 20 người bấm nghe lại đoạn giảng). Đỉnh duy nhất là ngày `27/11` (44 mở / 9 viết / 7 sửa lại), cho thấy tính năng chưa tự kéo người học quay lại khi thiếu nhắc nhở.
-- **Biểu đồ bổ trợ B4 (Kiểm Giả thuyết 1):** So sánh 3 nhóm *Tự viết AI* vs. *Chỉ bấm nút AI* vs. *Không dùng AI* trên `% học viên xem hết ≥ 1 video` và `% Retention W1`.
+- **Biểu đồ B4 (Trợ giảng AI — Thang ICAP Chặng 3):** Phân bố Bộ nhãn A trên mẫu ngẫu nhiên 300 tin sạch (`labels.csv`, model Gemini Flash khớp 90,0% nhãn chốt 3 người): Mức 0 Không về bài **14,7%**, Mức 1 Bị động **34,3%**, Mức 2 Chủ động **32,0%**, Mức 3–4 Đào sâu & Kiến tạo **19,0%** — xác nhận hoàn toàn Giả thuyết 2.
 
-### C. Phân nhóm người dùng (điền ở Chặng 4)
-*(Sẽ hoàn thiện định nghĩa phân nhóm Ghé qua / Học đều / Học chủ động — Pro user, bảng so sánh 3 tính năng và cập nhật lại ảnh `dashboard/dashboard.png` đầy đủ cả 3 phần A–B–C ở Chặng 4.)*
+### C. Phân nhóm người dùng (đã hoàn thiện ở Chặng 4)
+Đã bổ sung đầy đủ vào `dashboard/dashboard.png` (Biểu đồ **C1** & Bảng **C2**) cho 3 nhóm hành vi trên 588 học viên hoạt động (`06/10–30/11`): **Ghé qua** (267 · 45,4% · W1 Ret 3,6%), **Học đều** (282 · 48,0% · W1 Ret 50,2%), và **Pro user** (39 · 6,6% · W1 Ret 71,8% · 51,3% trả lời bạn học AI · 20,0% viết Sổ từ 17/11), kèm tổng kết đào sâu 4 pro user (chi tiết tại [`4-segments.md`](./4-segments.md)).
 
 ### Ba insight
 
