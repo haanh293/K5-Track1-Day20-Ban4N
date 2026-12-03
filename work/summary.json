@@ -95,6 +95,84 @@
     "HV949369",
     "HVE1F2C5"
   ],
+  "pro_details": [
+    {
+      "ma_hv": "HV2F457E",
+      "chat_all_history": 49,
+      "chat_window": 49,
+      "video_event_rows": 506,
+      "notebook_event_rows": 2,
+      "notebook_events": {
+        "so_hieu_bai_opened": 2
+      },
+      "chat_with_position": 47,
+      "pause_flush_rows": 22,
+      "hidden_flush_rows": 422,
+      "seek_rows": 8,
+      "recent_incomplete": {
+        "video": "d01-r1-v02",
+        "recorded_until": "2026-11-14 08:23:41",
+        "furthest_second": 70.4,
+        "duration": 369.8,
+        "coverage_pct": 19.04
+      }
+    },
+    {
+      "ma_hv": "HV2CCF09",
+      "chat_all_history": 38,
+      "chat_window": 38,
+      "video_event_rows": 148,
+      "notebook_event_rows": 0,
+      "notebook_events": {},
+      "chat_with_position": 8,
+      "pause_flush_rows": 47,
+      "hidden_flush_rows": 28,
+      "seek_rows": 0,
+      "recent_incomplete": {
+        "video": "d03-r2-v06",
+        "recorded_until": "2026-11-11 09:25:42",
+        "furthest_second": 82.7,
+        "duration": 190.9,
+        "coverage_pct": 43.32
+      }
+    },
+    {
+      "ma_hv": "HV949369",
+      "chat_all_history": 36,
+      "chat_window": 36,
+      "video_event_rows": 457,
+      "notebook_event_rows": 2,
+      "notebook_events": {
+        "so_hieu_bai_opened": 2
+      },
+      "chat_with_position": 30,
+      "pause_flush_rows": 78,
+      "hidden_flush_rows": 281,
+      "seek_rows": 18,
+      "recent_incomplete": null
+    },
+    {
+      "ma_hv": "HVE1F2C5",
+      "chat_all_history": 34,
+      "chat_window": 34,
+      "video_event_rows": 523,
+      "notebook_event_rows": 3,
+      "notebook_events": {
+        "so_hieu_bai_opened": 3
+      },
+      "chat_with_position": 21,
+      "pause_flush_rows": 162,
+      "hidden_flush_rows": 181,
+      "seek_rows": 64,
+      "recent_incomplete": {
+        "video": "d05-r2-v05",
+        "recorded_until": "2026-11-30 14:46:03",
+        "furthest_second": 41.5,
+        "duration": 221.9,
+        "coverage_pct": 18.7
+      }
+    }
+  ],
   "audit": [
     [
       "HV372AC3",

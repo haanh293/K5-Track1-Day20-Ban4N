@@ -1,5 +1,5 @@
 {
-  "source_commit": "30c9d95",
+  "source_commit": "a5979b2",
   "source_path": "work/3-labeling/agreement.md",
   "verification": "Summary only. origin/main labels.csv contains a header and zero annotated rows.",
   "model": "Gemini Flash",
@@ -26,5 +26,23 @@
     "van_hanh_dinh_huong": 12
   },
   "ai_adoption_claimed_pct": 29.6,
-  "any_ai_adoption_claimed_pct": 34.7
+  "any_ai_adoption_claimed_pct": 34.7,
+  "annotation_3_origin": "Codex gpt-6.1-sol assisted labels from commit c735d1a; unchanged in imported main sheet.",
+  "evaluation_claimed": {
+    "human_all_agree": 22,
+    "human_pairs": [
+      22,
+      28,
+      23
+    ],
+    "fleiss_kappa": 0.769,
+    "gemini_v1_matches": 27,
+    "gemini_v1_dev": 14,
+    "gemini_v1_test": 13,
+    "gemini_v1_kappa": 0.877,
+    "gemini_v2_matches": 25,
+    "gemini_v2_dev": 15,
+    "gemini_v2_test": 10,
+    "gemini_v2_kappa": 0.794
+  }
 }

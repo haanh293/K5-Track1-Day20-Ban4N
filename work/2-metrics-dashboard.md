@@ -10,7 +10,7 @@ Lượt xem là cặp `ma_hv × video` trong cửa sổ. Gộp mọi đoạn đ�
 
 ## Bộ metric
 
-Nguồn đang tính trên nhánh này là dữ liệu 01–08 và nhãn Codex tại `labels.csv`. Bản agreement trên main commit 30c9d95 có tóm tắt Gemini Flash, nhưng file labels.csv ở commit đó có 0 dòng nhãn. Bảng đối chiếu trong `3-labeling/agreement.md` ghi các khác biệt về seed, lọc, cửa sổ và mẫu số. Chưa xác lập các tỷ lệ 29,6% / 34,7% từ bản main bằng dữ liệu cấp tin.
+Nguồn đang tính trên nhánh này là dữ liệu 01–08 và nhãn Codex tại `labels.csv`. Bản agreement trên main commit a5979b2 có tóm tắt Gemini Flash, nhưng file labels.csv ở commit đó có 0 dòng nhãn. Bảng đối chiếu trong `3-labeling/agreement.md` ghi các khác biệt về seed, lọc, cửa sổ và mẫu số. Chưa xác lập các tỷ lệ 29,6% / 34,7% từ bản main bằng dữ liệu cấp tin.
 
 | # | Metric | Giá trị | Nguồn và cột | Loại | Vì sao chọn |
 |---|---|---|---|---|---|

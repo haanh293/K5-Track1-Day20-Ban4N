@@ -159,7 +159,24 @@ if __name__ == '__main__':
     export('labels.csv', a.sample)
     export('sample50-labels.csv', a.sample50)
     pro_rows = a.valid([row for row in a.chat if row['ma_hv'] in a.pro])
-    export('pro-labels.csv', pro_rows)
+    with (Path(__file__).parent / 'hand-labels.csv').open(encoding='utf-8-sig', newline='') as stream:
+        gold = {row['ma_tin']: row['nhan_chot'] for row in csv.DictReader(stream) if row['nhan_chot']}
+    prefix = 'giải thích giúp mình đoạn này trong bài giảng:'
+    known_prompts = {row['cau_hoc_vien_viet'].split(':', 1)[1].strip().strip('"')
+                     for row in a.chat if row['cau_hoc_vien_viet'].lower().startswith(prefix)}
+    with (Path(__file__).parent / 'pro-labels.csv').open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['ma_tin', 'nhan_A', 'nhan_B', 'nguon_A'])
+        for row in pro_rows:
+            mid, label_a, label_b = assign(row)
+            source = 'Codex_v1'
+            if row['cau_hoc_vien_viet'].strip() in known_prompts:
+                label_a = 'bam_nut'
+                source = 'mau_nut_nghi_chep'
+            if mid in gold:
+                label_a = gold[mid]
+                source = 'nhan_chot_main'
+            writer.writerow([mid, label_a, label_b, source])
     hand_ids = {row['ma_tin'] for row in a.read('hand_label_sheet.csv')}
     export('model-v1-hand.csv', [row for row in a.chat if row['ma_tin'] in hand_ids])
     print('Exported 300 sample labels, 50 discovery labels, 157 pro labels and 30 model evaluation labels.')

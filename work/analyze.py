@@ -87,7 +87,7 @@ for u in active:
         groups[u]='Học đều'
     else:
         groups[u]='Ghé qua'
-pro=sorted((u for u,g in groups.items() if g=='Chủ động'),key=lambda u:(typed[u],len(days[u])),reverse=True)[:4]
+pro=sorted((u for u,g in groups.items() if g=='Chủ động'),key=lambda u:(-typed[u],-len(days[u]),u))[:4]
 first={u:min(days[u]) for u in active}
 eligible={u for u in active if first[u]<='2026-11-23'}
 activated=set()
@@ -120,6 +120,30 @@ for g in ['Ghé qua','Học đều','Chủ động']:
 sample=random.Random(20).sample(valid(chat),300)
 sample50=random.Random(50).sample(valid(chat),50)
 audit=random.Random(20).sample(sorted(coverage),10)
+pro_details=[]
+for u in pro:
+    learner_chat=valid([r for r in chat if r['ma_hv']==u])
+    learner_events=valid([r for r in events if r['ma_hv']==u])
+    learner_notes=valid([r for r in notes if r['ma_hv']==u],LAUNCH)
+    positions=[]
+    for key,rows in pairs.items():
+        if key[0]!=u or key not in coverage or coverage[key]>=.8:
+            continue
+        ends=[float(part.split('-')[1]) for r in rows for part in r['cac_doan_da_xem'].split(';') if part.strip()]
+        if ends:
+            duration=float(videos[key[1]]['do_dai_giay'])
+            positions.append({'video':key[1],'recorded_until':max(stamp(r) for r in rows),
+                              'furthest_second':round(min(duration,max(ends)),1),
+                              'duration':duration,'coverage_pct':round(coverage[key]*100,2)})
+    recent_incomplete=max(positions,key=lambda p:p['recorded_until']) if positions else None
+    pro_details.append({'ma_hv':u,'chat_all_history':sum(r['ma_hv']==u for r in chat),
+                        'chat_window':len(learner_chat),'video_event_rows':len(learner_events),
+                        'notebook_event_rows':len(learner_notes),'notebook_events':dict(Counter(r['su_kien'] for r in learner_notes)),
+                        'chat_with_position':sum(bool(r['vi_tri_trong_video_giay']) for r in learner_chat),
+                        'pause_flush_rows':sum(r['ly_do_ghi']=='pause' for r in learner_events),
+                        'hidden_flush_rows':sum(r['ly_do_ghi']=='hidden' for r in learner_events),
+                        'seek_rows':sum(r['su_kien']=='video_seeked' for r in learner_events),
+                        'recent_incomplete':recent_incomplete})
 metrics={
  'period':[START,END], 'accounts':len(learn),'excluded':len(excluded),'kept':len(kept),
  'groups_raw':dict(Counter(r['nhom_lop'] for r in learn.values())),
@@ -137,7 +161,7 @@ metrics={
  'activation':[len(activated),len(eligible)],'retention':[len(retained),len(retention_base)],
  'return_days':sum(len(days[u])>=2 for u in active),
  'return_sessions':sum(n>=2 for n in Counter(r['ma_hv'] for r in valid(sessions) if r['su_kien']=='session_started').values()),
- 'weekly':{k:len(v) for k,v in sorted(weekly.items())},'groups':group_table,'pro':pro,
+ 'weekly':{k:len(v) for k,v in sorted(weekly.items())},'groups':group_table,'pro':pro,'pro_details':pro_details,
  'audit':[[u,v,round(coverage[(u,v)],5),(u,v) in ended] for u,v in audit],
  'sample':[r['ma_tin'] for r in sample], 'sample50':[r['ma_tin'] for r in sample50],
  'weekday_actions':dict(sorted(Counter(datetime.fromisoformat(stamp(r)).weekday() for r in valid(action_rows)).items())),
