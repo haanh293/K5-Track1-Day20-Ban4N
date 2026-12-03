@@ -2,7 +2,7 @@
 
 ## Bản đồ dấu vết
 
-Đây là bản đồ dựa trên từ điển data. Hai thành viên cần xác nhận các thao tác sau khi dùng app bằng tài khoản của mình.
+Đây là bản đồ dựa trên từ điển data. Các thành viên cần xác nhận các thao tác sau khi dùng app bằng tài khoản của mình.
 
 | Bước trải nghiệm | File và sự kiện | Cột quan trọng | Diễn giải và giới hạn |
 |---|---|---|---|
@@ -37,4 +37,4 @@ Trong 595 người hoạt động, trung vị chỉ có 2 ngày hoạt động t
 
 Số người lần đầu chạm độ phủ 80% trong tuần 9/11 là 122, tuần 16/11 là 95. Hai tuần đầy đủ này cho thấy cần xem theo đợt. Chưa có lịch lớp để xác nhận nhịp tự nhiên. DAU có thể dùng vận hành, còn retention của bài dùng tuần.
 
-Gate 1 còn thiếu trải nghiệm và ảnh thật của hai thành viên.
+Gate 1 còn thiếu trải nghiệm và ảnh thật của các thành viên.

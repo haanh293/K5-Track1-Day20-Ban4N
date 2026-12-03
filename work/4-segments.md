@@ -26,7 +26,7 @@ Số video đạt trung bình theo người lần lượt là 0,39, 4,78 và 11,
 
 ## Bốn pro user
 
-Chọn bốn người có số tin tự viết cao nhất trong nhóm chủ động, hòa thì theo số ngày hoạt động. Cả bốn thuộc AI20K Level 3-4, đều qua bộ lọc dev/labcoach. Metadata lớp chưa đủ loại mọi UAT có thể ẩn, cần roster xác nhận. Codex đọc 157 tin và phản hồi, xem số đếm video/sổ. Hai thành viên cần tự đọc lại hai người mỗi bạn.
+Chọn bốn người có số tin tự viết cao nhất trong nhóm chủ động, hòa thì theo số ngày hoạt động. Cả bốn thuộc AI20K Level 3-4, đều qua bộ lọc dev/labcoach. Metadata lớp chưa đủ loại mọi UAT có thể ẩn, cần roster xác nhận. Codex đọc 157 tin và phản hồi, xem số đếm video/sổ. Nhóm chia nhau đọc lại đủ bốn người và ghi người soát.
 
 | Mã | Nhóm lớp | Ngày active | Video đạt | Tin trong cửa sổ | Nhãn A | Ý sổ |
 |---|---|---|---|---|---|---|
@@ -92,4 +92,4 @@ Chưa đủ chứng cứ để kết luận Preclass giúp hiểu bài trước 
 
 Đề xuất ưu tiên một thử nghiệm nhỏ cải thiện AI bám câu hỏi, đo tỷ lệ giải thích lại đạt rubric và độ trễ, rồi quyết định tăng đầu tư. Tracking thiếu bài kiểm tra chuyển giao có thời điểm lớp để chứng minh hiểu trước lớp. Các tương quan hiện tại có thiên lệch tự chọn, và nhóm pro được chọn theo số tin.
 
-Gate 4 có phân tích và dẫn chứng model, còn cần hai thành viên đọc lại và bảo vệ kết luận.
+Gate 4 có phân tích và dẫn chứng model, còn cần các thành viên đọc lại và bảo vệ kết luận.

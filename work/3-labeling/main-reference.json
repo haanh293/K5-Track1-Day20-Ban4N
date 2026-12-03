@@ -1,0 +1,30 @@
+{
+  "source_commit": "30c9d95",
+  "source_path": "work/3-labeling/agreement.md",
+  "verification": "Summary only. origin/main labels.csv contains a header and zero annotated rows.",
+  "model": "Gemini Flash",
+  "seed": 2026,
+  "sample_size": 300,
+  "clean_chats_claimed": 2027,
+  "excluded_accounts_claimed": 80,
+  "labels_A": {
+    "coc_loc": 23,
+    "ngoai_bai": 21,
+    "bam_nut": 92,
+    "dap_ngan": 11,
+    "tu_hoi": 96,
+    "hoi_sau": 40,
+    "neu_y_rieng": 17
+  },
+  "labels_B": {
+    "hieu_khai_niem": 174,
+    "ho_tro_lam_bai": 31,
+    "lam_quen_thu_app": 24,
+    "khong_nhu_cau_hoc": 21,
+    "thao_luan_cung_ai": 20,
+    "tom_tat_tong_quan": 18,
+    "van_hanh_dinh_huong": 12
+  },
+  "ai_adoption_claimed_pct": 29.6,
+  "any_ai_adoption_claimed_pct": 34.7
+}

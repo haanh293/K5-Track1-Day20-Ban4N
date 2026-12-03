@@ -10,6 +10,7 @@ from xml.sax.saxutils import escape
 import analyze as a
 sys.path.insert(0,str(Path(__file__).parent/'3-labeling'))
 import model_assignments as labels
+import evaluate
 
 W=Path(__file__).parent
 def write(name,text):
@@ -22,6 +23,7 @@ lat=sorted(float(r['do_tre_ms'])/1000 for r in a.valid(a.chat) if r['do_tre_ms']
 p95=lat[math.ceil(.95*len(lat))-1]
 sample_counts=Counter(labels.assign(r)[1] for r in a.sample)
 b_counts=Counter(labels.assign(r)[2] for r in a.sample)
+reference=json.loads((W/'3-labeling/main-reference.json').read_text(encoding='utf-8'))
 unknown={u for u,r in a.learn.items() if r['nhom_lop'].startswith('(')}
 unknown_active=unknown&a.active
 class_rows=[]
@@ -34,7 +36,7 @@ write('1-product.md',f'''# Chặng 1 · Hiểu sản phẩm
 
 ## Bản đồ dấu vết
 
-Đây là bản đồ dựa trên từ điển data. Hai thành viên cần xác nhận các thao tác sau khi dùng app bằng tài khoản của mình.
+Đây là bản đồ dựa trên từ điển data. Các thành viên cần xác nhận các thao tác sau khi dùng app bằng tài khoản của mình.
 
 {table(['Bước trải nghiệm','File và sự kiện','Cột quan trọng','Diễn giải và giới hạn'],[
 ['Mở bài và xem ≥3 phút','03 + 04, video_opened / video_segments_flushed','ma_hv, video, thoi_diem_vn, cac_doan_da_xem, do_dai_giay','Đo phần nội dung đã phát. Tab chạy không chứng minh tập trung hay hiểu'],
@@ -67,7 +69,7 @@ Trong {m['active']} người hoạt động, trung vị chỉ có {m['median_act
 
 Số người lần đầu chạm độ phủ 80% trong tuần 9/11 là 122, tuần 16/11 là 95. Hai tuần đầy đủ này cho thấy cần xem theo đợt. Chưa có lịch lớp để xác nhận nhịp tự nhiên. DAU có thể dùng vận hành, còn retention của bài dùng tuần.
 
-Gate 1 còn thiếu trải nghiệm và ảnh thật của hai thành viên.
+Gate 1 còn thiếu trải nghiệm và ảnh thật của các thành viên.
 ''')
 
 metric_rows=[
@@ -101,6 +103,8 @@ Lượt xem là cặp `ma_hv × video` trong cửa sổ. Gộp mọi đoạn đ�
 
 ## Bộ metric
 
+Nguồn đang tính trên nhánh này là dữ liệu 01–08 và nhãn Codex tại `labels.csv`. Bản agreement trên main commit 30c9d95 có tóm tắt Gemini Flash, nhưng file labels.csv ở commit đó có 0 dòng nhãn. Bảng đối chiếu trong `3-labeling/agreement.md` ghi các khác biệt về seed, lọc, cửa sổ và mẫu số. Chưa xác lập các tỷ lệ 29,6% / 34,7% từ bản main bằng dữ liệu cấp tin.
+
 {table(['#','Metric','Giá trị','Nguồn và cột','Loại','Vì sao chọn'],metric_rows)}
 
 Outcome mục tiêu là hiểu và vận dụng trước lớp. Data chưa đo trực tiếp outcome đó. Bài chọn proxy outcome để tính từ data hiện có, nêu rõ điều kiện tiếp xúc hoặc hành vi gần giá trị và giới hạn suy luận. Tracking bổ sung sẽ giúp xác nhận mối liên hệ với hiểu bài.
@@ -122,6 +126,8 @@ Retention đủ sáu thành phần
 2. Nhiều tin tự viết phản ánh học sâu hơn vì người học giải thích và hỏi tiếp.
 3. Người viết sổ có vòng lặp sửa bài vì phản hồi giúp nhận ra phần thiếu.
 
+H2 cần so số tin theo người với tỷ lệ nhãn sâu của chính người đó. Phân bố chung 300 tin chỉ mô tả tin nhắn, nên kết luận H2 được xác nhận rõ ràng trong bản main cần kiểm thêm theo người.
+
 ## Lọc tài khoản
 
 Loại 26/2.115 tài khoản. Active giảm 598 xuống 595, tức 3 người. Nhóm thiếu tên gồm {len(unknown)} tài khoản, {len(unknown_active)} active ở cửa sổ chung. Nếu bỏ thêm nhóm này còn {len(a.kept-unknown)} tài khoản và {len(a.active-unknown)} active. Lựa chọn này cần xác nhận với chủ dữ liệu khi có roster UAT.
@@ -138,7 +144,7 @@ Tin AI bấm nút được nhận diện bằng hai mẫu câu từ từ điển
 
 ## Kiểm lại 10 cặp người × video
 
-Lấy mẫu `random.Random(20).sample(sorted(coverage),10)`. Codex đã đọc từng dòng 04 của mẫu, tính lại bằng quan sát hợp khoảng. Khớp 10/10 với code. Đây là kiểm đọc bởi AI. Hai bạn cần tự kiểm tay để hoàn tất yêu cầu con người của đề.
+Lấy mẫu `random.Random(20).sample(sorted(coverage),10)`. Codex đã đọc từng dòng 04 của mẫu, tính lại bằng quan sát hợp khoảng. Khớp 10/10 với code. Đây là kiểm đọc bởi AI. Nhóm cần tự kiểm tay để hoàn tất yêu cầu con người của đề.
 
 {table(['Người','Video','Giây hợp / độ dài','Độ phủ','Kết luận đọc','So code'],audit_rows)}
 
@@ -215,20 +221,44 @@ Giữ toàn bộ nhiệm vụ, bộ A/B, ngữ cảnh và CSV của v1. Bổ sun
 Sau khi có nhan_chot, dùng 15 dòng đầu phiếu để tìm lỗi và sửa v2. Đóng băng v2 rồi chạy 15 dòng sau để đo. Chưa có kết quả v2 hay kết luận cải thiện.
 ''')
 
-write('3-labeling/agreement.md',f'''# Đánh giá nhãn
+hand_path=W/'3-labeling/hand-labels.csv'
+existing=list(csv.DictReader(hand_path.open(encoding='utf-8-sig')))
+if not existing:
+    with hand_path.open('w',encoding='utf-8',newline='') as f:
+        writer=csv.writer(f,lineterminator='\n')
+        writer.writerow(['stt','ma_tin','nhan_nguoi_1','nhan_nguoi_2','nhan_nguoi_3','nhan_chot','ghi_chu'])
+        writer.writerows([r['stt'],r['ma_tin'],'','','','',''] for r in a.read('hand_label_sheet.csv'))
+
+write('3-labeling/agreement.md',f'''# Độ khớp · Chặng 3
+
+## Đồng bộ thay đổi trên main
+
+Theo main commit `{reference['source_commit']}`, phiếu có ba người gắn độc lập. Người dùng phiên này dùng `nhan_nguoi_3`. Khi chốt, giữ nguyên ba nhãn gốc, thảo luận rồi điền `nhan_chot` và `ghi_chu`.
+
+Bản main ghi kết quả Gemini Flash, seed 2026, nhưng `origin/main:work/3-labeling/labels.csv` tại commit trên chỉ có header. Chưa có danh sách 300 mã tin, nhãn cấp tin hoặc roster 80 tài khoản loại. Lưu tóm tắt nguồn trong `main-reference.json` để đối chiếu. Các số Gemini dưới đây là số ghi trong báo cáo nguồn, chưa tái kiểm bằng data cấp tin.
+
+{table(['Hạng mục','Bản main · tóm tắt chưa kiểm lại','Nhánh này · có thể tái tính'],[
+['Model','Gemini Flash','Codex gpt-6.1-sol'],
+['Seed mẫu 300',reference['seed'],20],
+['Tin trước lấy mẫu',reference['clean_chats_claimed'],'1.656 trong 7/10–30/11'],
+['Loại tài khoản',reference['excluded_accounts_claimed'],'26 dev/labcoach. Giữ 53 thiếu tên'],
+['Tin hỏi sâu/nêu ý','57/300 = 19,00%','49/300 = 16,33%'],
+['Bộ B','7 nhãn, thiếu codebook đã điền trên main','5 nhãn có định nghĩa và ví dụ'],
+['Thẻ AI','29,6% loại nút/cộc lốc/ngoài bài, thiếu tử số và mẫu số','179/595 = 30,08%, bỏ hai mẫu nút, vẫn tính tin ngắn']])}
+
+Nếu bỏ cả 53 tài khoản thiếu tên cùng dev/labcoach thì tổng loại là 79, còn 2.049 tin chat trên toàn lịch sử. Lựa chọn này vẫn chưa tái tạo được 80 tài khoản và 2.027 tin trong bản main. Vì vậy chưa có căn cứ đổi bộ lọc hiện hành theo số tóm tắt đó.
+
+## Dữ liệu đánh giá hiện hành
 
 Model là Codex gpt-6.1-sol trong phiên làm việc này. Mẫu chính là 300 tin ngẫu nhiên, seed 20, trong 1.656 tin sau lọc và giới hạn 7/10–30/11. Việc giới hạn thời gian giúp khớp dashboard, kết quả chỉ đại diện cửa sổ đó. Seed 50 dùng riêng để dựng B. Bốn pro user có tổng 157 tin, gắn A riêng trong `pro-labels.csv`. Chỉ lưu mã và nhãn.
 
-## Phần chờ hai người
+Ba người tự gắn trên phiếu có nội dung `data/hand_label_sheet.csv`, sau đó chép mã và các cột nhãn sang `work/3-labeling/hand-labels.csv`. Có thể dùng trực tiếp file work để ghi nhãn sau khi đọc tin ở data. File work đã có đủ `nhan_nguoi_1`, `nhan_nguoi_2`, `nhan_nguoi_3` và `nhan_chot`.
 
-Hai thành viên cần gắn riêng 30 tin trên `data/hand_label_sheet.csv`, trao đổi rồi chốt. Đề yêu cầu thao tác này do con người thực hiện độc lập. `hand-labels.csv` hiện chứa mã và cột nhãn để trống. `model-v1-hand.csv` là nhãn model, chỉ xem sau khi tự gắn xong.
+Baseline Codex trong `model-v1-hand.csv` đã nằm trong commit 722c859 của nhánh này. Chỉ xem sau khi tự gắn xong để giảm ảnh hưởng. Baseline Gemini được main mô tả lưu ngoài repo chưa được cung cấp ở nhánh này. Các phép đo bên dưới dùng baseline Codex.
 
-{table(['So sánh','Kết quả','Trạng thái'],[
-['Người 1 với người 2','Chưa có','Chờ hai người gắn'],
-['v1 với nhãn chốt, 30 tin','Chưa có','Có dự đoán v1, thiếu gold'],
-['v2 với nhãn chốt, 15 tin giữ lại','Chưa có','Chờ lỗi 15 tin đầu để sửa v2']])}
+{evaluate.render()}
 
-Bảng nhầm lẫn và ba tin model sai cần nhãn chốt trước khi kết luận. Có thể rà soát T01993 vì thiếu ngữ cảnh, T01432 vì lập luận còn mơ hồ, T00866 vì đáp ngắn dễ bị nâng thành kiến tạo. Đây là các ca cần kiểm, chưa gọi là lỗi đã xác nhận.
+Bảng trên cập nhật khi chạy `python work/build_report.py`. Đọc nhanh riêng đánh giá bằng `python work/3-labeling/evaluate.py`. Có thể rà soát T01993 vì thiếu ngữ cảnh, T01432 vì lập luận còn mơ hồ, T00866 vì đáp ngắn dễ bị nâng thành kiến tạo. Cần nhãn chốt để gọi một trường hợp là lỗi.
 
 ## Phân bố mẫu 300
 
@@ -238,17 +268,16 @@ Bảng nhầm lẫn và ba tin model sai cần nhãn chốt trước khi kết l
 
 Trong mẫu có {sample_counts['hoi_sau']+sample_counts['neu_y_rieng']}/300 tin hỏi sâu hoặc nêu ý riêng. Phân bố là ước lượng do model chưa được kiểm chuẩn. Thẻ AI của dashboard vẫn bỏ hai mẫu nút rõ ràng và tính cộc lốc, để có thể tính trên toàn bộ tin. Chưa áp tỷ lệ nhãn mẫu thành số người học sâu.
 
+## Tóm tắt A từ bản main để đối chiếu
+
+{table(['Nhãn A','Tin Gemini · main','Tin Codex · nhánh này'],[[k,v,sample_counts[k]] for k,v in reference['labels_A'].items()])}
+
+Hai mẫu có seed và tập nguồn khác nhau, nên khác biệt phân bố chưa đo độ đúng của hai model. Bộ B trên main có bảy nhãn, còn codebook-B.md trên main đang trống. Bản này dùng năm nhãn có đầy đủ luật trong repo.
+
+Giả thuyết H2 của Chặng 2 còn cần so ở cấp người. Tỷ lệ nhãn toàn mẫu chỉ cung cấp phân bố tin. Để đo thẻ chủ động AI theo định nghĩa main cần nhãn cấp tin trên toàn tập và mẫu số cùng cửa sổ. Thẻ hiện tại được ghi rõ có tin ngoài mẫu nút, vẫn tính cộc lốc.
+
 Gate 3 đang chờ nhãn con người, agreement, confusion matrix và lần chạy v2 trên holdout.
 ''')
-
-# Preserve human annotations if the script is rerun after the pair has filled them.
-hand_path=W/'3-labeling/hand-labels.csv'
-existing=list(csv.DictReader(hand_path.open(encoding='utf-8-sig')))
-if not existing:
-    with hand_path.open('w',encoding='utf-8',newline='') as f:
-        writer=csv.writer(f)
-        writer.writerow(['ma_tin','nhan_nguoi_1','nhan_nguoi_2','nhan_chot','ghi_chu'])
-        writer.writerows([r['ma_tin'],'','','',''] for r in a.read('hand_label_sheet.csv'))
 
 pro_rows=[]
 for u in a.pro:
@@ -278,7 +307,7 @@ Số video đạt trung bình theo người lần lượt là 0,39, 4,78 và 11,
 
 ## Bốn pro user
 
-Chọn bốn người có số tin tự viết cao nhất trong nhóm chủ động, hòa thì theo số ngày hoạt động. Cả bốn thuộc AI20K Level 3-4, đều qua bộ lọc dev/labcoach. Metadata lớp chưa đủ loại mọi UAT có thể ẩn, cần roster xác nhận. Codex đọc 157 tin và phản hồi, xem số đếm video/sổ. Hai thành viên cần tự đọc lại hai người mỗi bạn.
+Chọn bốn người có số tin tự viết cao nhất trong nhóm chủ động, hòa thì theo số ngày hoạt động. Cả bốn thuộc AI20K Level 3-4, đều qua bộ lọc dev/labcoach. Metadata lớp chưa đủ loại mọi UAT có thể ẩn, cần roster xác nhận. Codex đọc 157 tin và phản hồi, xem số đếm video/sổ. Nhóm chia nhau đọc lại đủ bốn người và ghi người soát.
 
 {table(['Mã','Nhóm lớp','Ngày active','Video đạt','Tin trong cửa sổ','Nhãn A','Ý sổ'],pro_rows)}
 
@@ -321,7 +350,7 @@ Chưa đủ chứng cứ để kết luận Preclass giúp hiểu bài trước 
 
 Đề xuất ưu tiên một thử nghiệm nhỏ cải thiện AI bám câu hỏi, đo tỷ lệ giải thích lại đạt rubric và độ trễ, rồi quyết định tăng đầu tư. Tracking thiếu bài kiểm tra chuyển giao có thời điểm lớp để chứng minh hiểu trước lớp. Các tương quan hiện tại có thiên lệch tự chọn, và nhóm pro được chọn theo số tin.
 
-Gate 4 có phân tích và dẫn chứng model, còn cần hai thành viên đọc lại và bảo vệ kết luận.
+Gate 4 có phân tích và dẫn chứng model, còn cần các thành viên đọc lại và bảo vệ kết luận.
 ''')
 
 write('AI_SUPPORT_LOG.md','''# AI Support Log
@@ -333,20 +362,24 @@ write('AI_SUPPORT_LOG.md','''# AI Support Log
 | 3 | Đọc mẫu 50, gắn 300 tin, 157 tin pro và dự đoán phiếu 30 | Thiếu gold, ngữ cảnh màn xem rút gọn, nguy cơ nâng đáp ngắn thành kiến tạo | Lưu nhãn model riêng, để trống nhãn người, chuẩn bị v2 và quy trình holdout |
 | 4 | Chân dung, chấm 20 phản hồi, so mẫu | Snoop trả lệch quiz ở T00918, lặp đáp ở T01728 | Dẫn mã từ hai người, đề xuất kiểm tra giải thích lại |
 
-Code chạy cục bộ. Không gọi API gắn nhãn khác. Script model_assignments.py lưu quyết định Codex trong phiên, không thay thế inference cho dữ liệu mới. Chưa xác nhận cài đặt sử dụng dữ liệu của phiên AI. Hai người cần bổ sung lựa chọn tự quyết và kiểm thực tế trước khi nộp.
+Code chạy cục bộ. Script model_assignments.py lưu quyết định Codex trong phiên, không thay thế inference cho dữ liệu mới. Chưa xác nhận cài đặt sử dụng dữ liệu của phiên AI. Nhóm cần bổ sung lựa chọn tự quyết và kiểm thực tế trước khi nộp.
+
+Cập nhật theo main 30c9d95 có ba cột nhãn con người, đánh giá từng cặp và khớp cả ba. Tóm tắt Gemini Flash từ main được lưu riêng trong main-reference.json. File nhãn trên main hiện chỉ có header, nên các bảng và biểu đồ nhánh này tiếp tục dùng nhãn Codex có mã tin. Không thực hiện lượt gọi Gemini trong phiên này. Kết luận H2 được sửa về cần kiểm ở cấp người.
 ''')
 
-write('TODO-HUMAN.md','''# Các phần cần hai thành viên hoàn tất
+write('TODO-HUMAN.md','''# Các phần cần nhóm hoàn tất
 
-1. Mỗi bạn tự đăng nhập Preclass, làm đủ thao tác Chặng 1, chụp câu hỏi Snoop và câu trả lời, ghi cảm nhận thật. Bổ sung ảnh và nhận xét vào 1-product.md.
-2. Mỗi bạn tự gắn 30 tin trong data/hand_label_sheet.csv, dùng cột riêng và tránh xem model-v1-hand.csv trước khi xong. Trao đổi, chốt nhãn và lý do. Chép mã và nhãn sang work/3-labeling/hand-labels.csv, bỏ toàn bộ nội dung tin.
+1. Mỗi thành viên tự đăng nhập Preclass, làm đủ thao tác Chặng 1, chụp câu hỏi Snoop và câu trả lời, ghi cảm nhận thật. Bổ sung ảnh và nhận xét vào 1-product.md.
+2. Ba người gắn độc lập vào nhan_nguoi_1, nhan_nguoi_2, nhan_nguoi_3. Bạn dùng phiên Codex này điền nhan_nguoi_3. Đọc tin ở data/hand_label_sheet.csv và ghi nhãn vào work/3-labeling/hand-labels.csv, hoặc chép nhãn sau khi điền phiếu data. Giữ ba nhãn ban đầu khi chốt nhan_chot và ghi_chu. Baseline Codex đã có trên nhánh, chỉ xem sau khi tự gắn xong.
 3. Tự kiểm 10 cặp người × video trong 2-metrics-dashboard.md. Bảng hiện là kiểm đọc của AI. Ghi người kiểm và số khớp thật.
-4. Sau khi có nhãn chốt, nhờ Codex tính agreement/confusion matrix, phân tích lỗi 15 tin đầu, sửa prompt rồi đo 15 tin sau. Các số này đang chờ dữ liệu từ hai bạn.
+4. Sau khi có nhãn, chạy python work/build_report.py để cập nhật độ khớp từng cặp, khớp cả ba và bảng nhầm lẫn với baseline Codex. Phân tích lỗi stt 1–15 để sửa prompt, đóng băng rồi đo v2 trên stt 16–30. Các số này đang chờ nhãn người.
 5. Xác nhận công cụ AI có chế độ không dùng dữ liệu để huấn luyện theo yêu cầu lab. Đối chiếu AI hiện dùng cùng phân tích và có ghi giới hạn kiểm độc lập.
-6. Điền tên/GitHub/phân công trong TEAM.md. Mỗi bạn đọc lại hai pro user và cùng hiểu mọi metric để bảo vệ. Chọn các luật, ngưỡng do Codex đề xuất hoặc yêu cầu chỉnh theo quyết định của nhóm.
+6. Điền tên/GitHub/phân công của ba thành viên trong TEAM.md. Chia nhau đọc lại đủ bốn pro user và cùng hiểu mọi metric để bảo vệ. Chọn các luật, ngưỡng do Codex đề xuất hoặc yêu cầu chỉnh theo quyết định của nhóm.
 7. Kiểm tra ảnh dashboard, bổ sung các phần trên rồi push repo và nộp link LMS trước 23:59 ngày 4/12/2026.
 
 Các file báo cáo hiện là bản phân tích có bằng chứng kèm trạng thái phần chờ, chưa đủ mọi gate để nộp nguyên trạng.
+
+Để dùng lại đúng kết quả Gemini trên main, cần bản labels.csv có 300 mã và nhãn, codebook B bảy nhãn đã điền, danh sách/luật loại 80 tài khoản, cửa sổ và mẫu số KPI cùng baseline 30 tin. Bản main hiện thiếu các dữ liệu này. Báo cáo và dashboard đang dùng bộ Codex có thể tái tính, xem bảng đối chiếu trong agreement.md.
 ''')
 
 # Dashboard uses only aggregate tables. The spreadsheet source requires no Excel library.
@@ -354,7 +387,7 @@ cards=[
  ['Activation quan sát',pct(167,538),'167/538 · đạt 80% trong 7 ngày','Proxy outcome · so 209 người đạt toàn kỳ'],
  ['Độ phủ video',pct(2096,4950),'2.096/4.950 cặp biết độ dài ≥80%','Output · ended 40,02% cùng mẫu số'],
  ['Retention tuần 1',pct(54,163),'54/163 cohort đủ 14 ngày','Proxy outcome · repeat-use 402/595'],
- ['AI tự viết',pct(179,595),'179/595 active · bỏ 2 mẫu nút','Output · tính mọi tin 208/595'],
+ ['AI · có tin ngoài mẫu nút',pct(179,595),'179/595 active · vẫn tính cộc lốc','Output · tính mọi tin 208/595'],
  ['Viết Sổ hiểu bài',pct(26,317),'26/317 active từ 17/11','Output · mở sổ 115/317'],
  ['Độ trễ AI p95',f'{p95:.2f}s',f'{len(lat)} tin có do_tre_ms','Guardrail · trung vị '+f'{lat[len(lat)//2]:.2f}s']]
 scatter=Counter((r['ngay_hoc'],int(float(r['vi_tri_trong_video_giay'])//30)*30) for r in a.valid(a.chat) if r['vi_tri_trong_video_giay'] and r['ngay_hoc'])
@@ -366,6 +399,7 @@ for key,rows in a.pairs.items():
     position=min(100,max(ends,default=0)/float(duration)*100)
     last_positions[min(9,int(position//10))*10]+=1
 tables={
+ 'Method':[['Hạng mục','Giá trị'],['Nguồn nhãn dashboard','Codex gpt-6.1-sol, seed 20'],['Nhóm gắn tay','3 người, chưa hoàn tất'],['Bản main đối chiếu','30c9d95, Gemini Flash, thiếu nhãn cấp tin'],['Giới hạn adoption AI','179/595 bỏ hai mẫu nút, vẫn tính tin ngắn']],
  'KPI':[['Metric','Giá trị','Định nghĩa và mẫu số','Đối chiếu']]+cards,
  'VideoCoverage':[['Độ phủ tối thiểu %','Cặp đạt']]+m['coverage_curve'],
  'VideoPosition':[['Vị trí cuối, đầu khoảng %','Cặp dừng trong khoảng']]+[[p,last_positions[p]] for p in range(0,100,10)],
@@ -416,7 +450,7 @@ ax=fig.add_subplot(gs[3,:3]); xy=list(scatter)
 ax.scatter([p+15 for d,p in xy],[int(d) for d,p in xy],s=[scatter[k]*9 for k in xy],alpha=.45,color='#087e8b')
 ax.set(title='B · AI được hỏi ở đoạn nào?',xlabel='Vị trí trong transcript (giây, ô 30s)',ylabel='Ngày học · kích thước chấm = số tin')
 ax=fig.add_subplot(gs[3,3:]); ax.barh(list(sample_counts),list(sample_counts.values()),color='#3575a5')
-ax.set(title='Mẫu 300 tin có mức tương tác nào?',xlabel='Số tin · nhãn model chưa có gold')
+ax.set(title='Mẫu 300 tin có mức tương tác nào?',xlabel='Số tin · Codex seed 20 · chờ nhãn chốt')
 ax=fig.add_subplot(gs[4,:3]); dr=m['notes_daily']
 for j,label in enumerate(['Mở sổ','Viết ý mới','Nhận xét lần ≥2'],1): ax.plot([r[0][5:] for r in dr],[r[j] for r in dr],marker='o',label=label)
 ax.tick_params(axis='x',rotation=45);ax.legend(fontsize=9);ax.set(title='B · Sổ từ ngày ra mắt đi tới bước nào?',ylabel='Người / ngày',xlabel='Ngày tháng 11 · viết theo ngày tạo bản cuối lưu')

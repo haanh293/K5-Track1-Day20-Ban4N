@@ -10,6 +10,8 @@ Lượt xem là cặp `ma_hv × video` trong cửa sổ. Gộp mọi đoạn đ�
 
 ## Bộ metric
 
+Nguồn đang tính trên nhánh này là dữ liệu 01–08 và nhãn Codex tại `labels.csv`. Bản agreement trên main commit 30c9d95 có tóm tắt Gemini Flash, nhưng file labels.csv ở commit đó có 0 dòng nhãn. Bảng đối chiếu trong `3-labeling/agreement.md` ghi các khác biệt về seed, lọc, cửa sổ và mẫu số. Chưa xác lập các tỷ lệ 29,6% / 34,7% từ bản main bằng dữ liệu cấp tin.
+
 | # | Metric | Giá trị | Nguồn và cột | Loại | Vì sao chọn |
 |---|---|---|---|---|---|
 | 1 | Activation 7 ngày | 167/538 = 31.04% | 02/04/05/07/08 thời điểm hành động đầu + 03 độ dài + 04 đoạn xem | Proxy outcome tiếp xúc | Lần đầu đạt 80% một video trong 7 ngày từ hành động đầu quan sát |
@@ -39,6 +41,8 @@ Retention đủ sáu thành phần
 1. Người tự viết hỏi AI có tỷ lệ hoàn thành video cao hơn vì làm rõ chỗ vướng.
 2. Nhiều tin tự viết phản ánh học sâu hơn vì người học giải thích và hỏi tiếp.
 3. Người viết sổ có vòng lặp sửa bài vì phản hồi giúp nhận ra phần thiếu.
+
+H2 cần so số tin theo người với tỷ lệ nhãn sâu của chính người đó. Phân bố chung 300 tin chỉ mô tả tin nhắn, nên kết luận H2 được xác nhận rõ ràng trong bản main cần kiểm thêm theo người.
 
 ## Lọc tài khoản
 
@@ -70,7 +74,7 @@ Tin AI bấm nút được nhận diện bằng hai mẫu câu từ từ điển
 
 ## Kiểm lại 10 cặp người × video
 
-Lấy mẫu `random.Random(20).sample(sorted(coverage),10)`. Codex đã đọc từng dòng 04 của mẫu, tính lại bằng quan sát hợp khoảng. Khớp 10/10 với code. Đây là kiểm đọc bởi AI. Hai bạn cần tự kiểm tay để hoàn tất yêu cầu con người của đề.
+Lấy mẫu `random.Random(20).sample(sorted(coverage),10)`. Codex đã đọc từng dòng 04 của mẫu, tính lại bằng quan sát hợp khoảng. Khớp 10/10 với code. Đây là kiểm đọc bởi AI. Nhóm cần tự kiểm tay để hoàn tất yêu cầu con người của đề.
 
 | Người | Video | Giây hợp / độ dài | Độ phủ | Kết luận đọc | So code |
 |---|---|---|---|---|---|
