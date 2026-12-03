@@ -1,5 +1,6 @@
-# dashboard/
+# Dashboard artifacts
 
-- `dashboard.png` (hoặc `dashboard.pdf`): ảnh chụp toàn bộ dashboard, **bắt buộc**.
-- Nguồn, chọn một: link Google Sheets hoặc Looker Studio (để quyền xem) ghi trong `2-metrics-dashboard.md`; hoặc file `.xlsx`; hoặc file `.html`.
-- File nguồn **chỉ chứa bảng đã tổng hợp**, không dán data gốc hay chữ người học vào.
+- `dashboard.png`: full-page dashboard snapshot (overview, feature metrics, user segments, insights).
+- `dashboard.html`: standalone source dashboard with the same aggregated metrics.
+
+The source contains summary figures only; it does not include raw event rows or learner-written text. KPI definitions and denominator choices are documented in [`../2-metrics-dashboard.md`](../2-metrics-dashboard.md).
