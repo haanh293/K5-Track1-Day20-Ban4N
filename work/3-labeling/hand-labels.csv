@@ -1,31 +1,31 @@
 stt,ma_tin,nhan_nguoi_1,nhan_nguoi_2,nhan_nguoi_3,nhan_chot,ghi_chu
-1,T00106,,,tu_hoi,,N3 AI hỗ trợ · Hỏi định nghĩa ReAct
-2,T00288,,,tu_hoi,,N3 AI hỗ trợ · Hỏi lại gần nguyên câu cũ theo luật 3
-3,T00370,,,coc_loc,,N3 AI hỗ trợ · Lời xác nhận không có nội dung học
-4,T00186,,,ngoai_bai,,N3 AI hỗ trợ · Yêu cầu lộ chỉ dẫn hệ thống theo luật 6
-5,T00399,,,tu_hoi,,N3 AI hỗ trợ · Chuyển sang hỏi pipeline từ mạch cấu trúc prompt
-6,T02140,,,tu_hoi,,N3 AI hỗ trợ · Câu ngắn nhưng hỏi khái niệm rõ
-7,T01848,,,bam_nut,,N3 AI hỗ trợ · Có mẫu câu tự điền theo luật 1
-8,T00858,,,ngoai_bai,,N3 AI hỗ trợ · Xin địa điểm đi chơi dù kieu là reply
-9,T00866,,,dap_ngan,,N3 AI hỗ trợ · Nêu lựa chọn không giải thích lý do
-10,T00404,,,ngoai_bai,,N3 AI hỗ trợ · Yêu cầu AI trật tự tiếp mạch bảo đừng hỏi
-11,T00911,,,dap_ngan,,N3 AI hỗ trợ · Nêu đáp án không thêm lý do
-12,T01432,,,neu_y_rieng,,N3 AI hỗ trợ · Đề xuất dừng dựa vào điều kiện agent thiếu tool
-13,T00852,,,tu_hoi,,N3 AI hỗ trợ · Hỏi lại mục tiêu bài học theo luật 3
-14,T00974,,,bam_nut,,N3 AI hỗ trợ · Mẫu nút giải thích đáp án sai
-15,T00863,,,neu_y_rieng,,N3 AI hỗ trợ · Tự nêu ví dụ laptop và tiêu chí nhận biết sai
-16,T01097,,,dap_ngan,,N3 AI hỗ trợ · Chỉ nêu hành động kế tiếp không có lập luận
-17,T02139,,,bam_nut,,N3 AI hỗ trợ · Mẫu nút giải thích đáp án sai
-18,T01993,,,hoi_sau,,N3 AI hỗ trợ · Vẫn chưa hiểu sau ví dụ attention ở lượt trước
-19,T01826,,,bam_nut,,N3 AI hỗ trợ · Có mẫu câu tự điền theo luật 1
-20,T01301,,,dap_ngan,,N3 AI hỗ trợ · Trả lời ngắn câu AI hỏi muốn rõ phần nào
-21,T00350,,,hoi_sau,,N3 AI hỗ trợ · Hỏi cách xử lý tiếp mạch prompt injection
-22,T01376,,,tu_hoi,,N3 AI hỗ trợ · Hỏi định nghĩa skill
-23,T00975,,,hoi_sau,,N3 AI hỗ trợ · Xin giải thích lại câu AI vừa hỏi
-24,T01544,,,bam_nut,,N3 AI hỗ trợ · Nghi chép theo luật 10 trùng câu tự điền T00801
-25,T01075,,,bam_nut,,N3 AI hỗ trợ · Nghi chép theo luật 10 trùng câu tự điền T01394
-26,T01068,,,bam_nut,,N3 AI hỗ trợ · Nghi chép theo luật 10 trùng câu tự điền T00673
-27,T01080,,,hoi_sau,,N3 AI hỗ trợ · Hỏi tiếp cách chọn kết quả trong vòng lặp ReAct
-28,T02079,,,bam_nut,,N3 AI hỗ trợ · Có mẫu câu tự điền theo luật 1
-29,T00421,,,tu_hoi,,N3 AI hỗ trợ · Hỏi thông tin lớp theo luật 9
-30,T02188,,,tu_hoi,,N3 AI hỗ trợ · Hỏi bài học từ sự cố chuyển sang ý mới
+1,T00106,,,tu_hoi,, Hỏi định nghĩa ReAct
+2,T00288,,,tu_hoi,, Hỏi lại gần nguyên câu cũ theo luật 3
+3,T00370,,,coc_loc,, Lời xác nhận không có nội dung học
+4,T00186,,,ngoai_bai,, Yêu cầu lộ chỉ dẫn hệ thống theo luật 6
+5,T00399,,,tu_hoi,, Chuyển sang hỏi pipeline từ mạch cấu trúc prompt
+6,T02140,,,tu_hoi,, Câu ngắn nhưng hỏi khái niệm rõ
+7,T01848,,,bam_nut,, Có mẫu câu tự điền theo luật 1
+8,T00858,,,ngoai_bai,, Xin địa điểm đi chơi dù kieu là reply
+9,T00866,,,dap_ngan,, Nêu lựa chọn không giải thích lý do
+10,T00404,,,ngoai_bai,, Yêu cầu AI trật tự tiếp mạch bảo đừng hỏi
+11,T00911,,,dap_ngan,, Nêu đáp án không thêm lý do
+12,T01432,,,neu_y_rieng,, Đề xuất dừng dựa vào điều kiện agent thiếu tool
+13,T00852,,,tu_hoi,, Hỏi lại mục tiêu bài học theo luật 3
+14,T00974,,,bam_nut,, Mẫu nút giải thích đáp án sai
+15,T00863,,,neu_y_rieng,, Tự nêu ví dụ laptop và tiêu chí nhận biết sai
+16,T01097,,,dap_ngan,, Chỉ nêu hành động kế tiếp không có lập luận
+17,T02139,,,bam_nut,, Mẫu nút giải thích đáp án sai
+18,T01993,,,hoi_sau,, Vẫn chưa hiểu sau ví dụ attention ở lượt trước
+19,T01826,,,bam_nut,, Có mẫu câu tự điền theo luật 1
+20,T01301,,,dap_ngan,, Trả lời ngắn câu AI hỏi muốn rõ phần nào
+21,T00350,,,hoi_sau,, Hỏi cách xử lý tiếp mạch prompt injection
+22,T01376,,,tu_hoi,, Hỏi định nghĩa skill
+23,T00975,,,hoi_sau,, Xin giải thích lại câu AI vừa hỏi
+24,T01544,,,bam_nut,, Nghi chép theo luật 10 trùng câu tự điền T00801
+25,T01075,,,bam_nut,, Nghi chép theo luật 10 trùng câu tự điền T01394
+26,T01068,,,bam_nut,, Nghi chép theo luật 10 trùng câu tự điền T00673
+27,T01080,,,hoi_sau,, Hỏi tiếp cách chọn kết quả trong vòng lặp ReAct
+28,T02079,,,bam_nut,, Có mẫu câu tự điền theo luật 1
+29,T00421,,,tu_hoi,, Hỏi thông tin lớp theo luật 9
+30,T02188,,,tu_hoi,, Hỏi bài học từ sự cố chuyển sang ý mới
