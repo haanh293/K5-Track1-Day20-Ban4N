@@ -55,18 +55,18 @@ Các file bắt đầu ghi ở thời điểm khác nhau; metric theo từng ngu
 
 Đọc chuỗi `cac_doan_da_xem`, gộp đoạn trùng/giao nhau, chia `do_dai_giay`; cả 10/10 khớp phép tính trong sai số làm tròn. Kiểm tra này xác nhận phép tính coverage, không xác nhận người học chú ý.
 
-| # | Người × video | Coverage tay ≈ | Kết quả |
-|---:|---|---:|---|
-| 1 | HV00CEC1 × d03-r2-v06 | 100% | đạt |
-| 2 | HV0158DA × d03-r2-v01 | 100% | đạt |
-| 3 | HV0158DA × d03-r2-v02 | 100% | đạt |
-| 4 | HV0158DA × d03-r2-v03 | 100% | đạt |
-| 5 | HV0158DA × d03-r2-v04 | 100% | đạt |
-| 6 | HV00CEC1 × d07-r2-v01 | 1% | chưa đạt |
-| 7 | HV01B356 × d04-r3-v02 | 41% | chưa đạt |
-| 8 | HV022B69 × d04-v01-four-part-prompt | 7% | chưa đạt |
-| 9 | HV02804A × d01-r1-v01 | 19% | chưa đạt |
-| 10 | HV03795D × d01-r1-v01 | 41% | chưa đạt |
+| # | Người × video | Độ dài video (giây) | Hợp đoạn đã xem (giây) | Tính tay | Kết quả |
+|---:|---|---:|---:|---:|---|
+| 1 | HV00CEC1 × d03-r2-v06 | 190,9 | 190,9 | 190,9/190,9 = 100% | đạt |
+| 2 | HV0158DA × d03-r2-v01 | 229,2 | 229,2 | 229,2/229,2 = 100% | đạt |
+| 3 | HV0158DA × d03-r2-v02 | 182,4 | 182,4 | 182,4/182,4 = 100% | đạt |
+| 4 | HV0158DA × d03-r2-v03 | 158,8 | 158,8 | 158,8/158,8 = 100% | đạt |
+| 5 | HV0158DA × d03-r2-v04 | 188,0 | 188,0 | 188,0/188,0 = 100% | đạt |
+| 6 | HV00CEC1 × d07-r2-v01 | 309,4 | 3,4 | 3,4/309,4 = 1,1% | chưa đạt |
+| 7 | HV01B356 × d04-r3-v02 | 188,3 | 76,7 | 76,7/188,3 = 40,7% | chưa đạt |
+| 8 | HV022B69 × d04-v01-four-part-prompt | 462,4 | 32,6 | 32,6/462,4 = 7,1% | chưa đạt |
+| 9 | HV02804A × d01-r1-v01 | 343,8 | 65,5 | 65,5/343,8 = 19,1% | chưa đạt |
+| 10 | HV03795D × d01-r1-v01 | 343,8 | 140,0 | 140,0/343,8 = 40,7% | chưa đạt |
 
 Một cặp chỉ tính một lần dù mở nhiều lần; đoạn phát trùng không cộng lặp; `video_ended` không thay coverage.
 
