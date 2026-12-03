@@ -73,8 +73,16 @@ def render():
     if not error_rows:
         error_rows = [['Chờ nhãn chốt' if not any(gold.values()) else 'Chưa có lỗi trong phần đã chốt', '', '', '']]
     progress = [[column, sum(bool(row[column]) for row in rows), 30] for column in HUMANS + ['nhan_chot']]
+    assisted = any('N3 AI hỗ trợ' in row.get('ghi_chu', '') for row in rows)
+    provenance = ''
+    if assisted:
+        provenance = ('Cột nhan_nguoi_3 được Codex gpt-6.1-sol đọc và điền theo yêu cầu người dùng. '
+                      'Các ghi chú bắt đầu N3 AI hỗ trợ ghi nguồn và lý do. '
+                      'Mức khớp liên quan N3 là so sánh với nhãn AI hỗ trợ. '
+                      'Yêu cầu gắn tay độc lập của lab còn cần người 3 tự kiểm và ghi nhận cách thực hiện.')
     return '\n\n'.join([
         '## Tiến độ nhãn tay của ba người', table(['Cột', 'Đã điền', 'Tổng tin'], progress),
+        provenance,
         '## Độ khớp', table(['So sánh', 'Khớp / số tin có đủ nhãn', 'Tỷ lệ'], result),
         'Chỉ tính trên tin có đủ nhãn của hai bên. Ô trống là chờ dữ liệu. Mẫu số phải đủ 30 để kết luận cho toàn phiếu. V2 chỉ đánh giá trên stt 16–30 sau khi sửa bằng stt 1–15.',
         '## Bảng nhầm lẫn v1 · hàng là nhãn chốt', table(['Nhãn chốt'] + LABELS, confusion_rows),

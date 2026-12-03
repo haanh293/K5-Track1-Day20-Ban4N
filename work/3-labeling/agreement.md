@@ -32,8 +32,10 @@ Baseline Codex trong `model-v1-hand.csv` đã nằm trong commit 722c859 của n
 |---|---|---|
 | nhan_nguoi_1 | 0 | 30 |
 | nhan_nguoi_2 | 0 | 30 |
-| nhan_nguoi_3 | 0 | 30 |
+| nhan_nguoi_3 | 30 | 30 |
 | nhan_chot | 0 | 30 |
+
+Cột nhan_nguoi_3 được Codex gpt-6.1-sol đọc và điền theo yêu cầu người dùng. Các ghi chú bắt đầu N3 AI hỗ trợ ghi nguồn và lý do. Mức khớp liên quan N3 là so sánh với nhãn AI hỗ trợ. Yêu cầu gắn tay độc lập của lab còn cần người 3 tự kiểm và ghi nhận cách thực hiện.
 
 ## Độ khớp
 

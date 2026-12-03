@@ -365,12 +365,14 @@ write('AI_SUPPORT_LOG.md','''# AI Support Log
 Code chạy cục bộ. Script model_assignments.py lưu quyết định Codex trong phiên, không thay thế inference cho dữ liệu mới. Chưa xác nhận cài đặt sử dụng dữ liệu của phiên AI. Nhóm cần bổ sung lựa chọn tự quyết và kiểm thực tế trước khi nộp.
 
 Cập nhật theo main 30c9d95 có ba cột nhãn con người, đánh giá từng cặp và khớp cả ba. Tóm tắt Gemini Flash từ main được lưu riêng trong main-reference.json. File nhãn trên main hiện chỉ có header, nên các bảng và biểu đồ nhánh này tiếp tục dùng nhãn Codex có mã tin. Không thực hiện lượt gọi Gemini trong phiên này. Kết luận H2 được sửa về cần kiểm ở cấp người.
+
+Theo yêu cầu người dùng, Codex gpt-6.1-sol đọc lại 30 tin cùng lời AI được trả lời và phản hồi trước trong cùng hội thoại để điền nhan_nguoi_3. Ghi nguồn và lý do ngắn trong ghi_chu. Ba câu trùng nguyên văn nội dung mẫu nút T01544/T01075/T01068 được đánh dấu nghi chép theo luật 10. Nhãn của người 3 là nhãn AI hỗ trợ và cần người dùng kiểm lại. Baseline v1 giữ đúng kết quả trước đó để đánh giá sau khi nhóm chốt.
 ''')
 
 write('TODO-HUMAN.md','''# Các phần cần nhóm hoàn tất
 
 1. Mỗi thành viên tự đăng nhập Preclass, làm đủ thao tác Chặng 1, chụp câu hỏi Snoop và câu trả lời, ghi cảm nhận thật. Bổ sung ảnh và nhận xét vào 1-product.md.
-2. Ba người gắn độc lập vào nhan_nguoi_1, nhan_nguoi_2, nhan_nguoi_3. Bạn dùng phiên Codex này điền nhan_nguoi_3. Đọc tin ở data/hand_label_sheet.csv và ghi nhãn vào work/3-labeling/hand-labels.csv, hoặc chép nhãn sau khi điền phiếu data. Giữ ba nhãn ban đầu khi chốt nhan_chot và ghi_chu. Baseline Codex đã có trên nhánh, chỉ xem sau khi tự gắn xong.
+2. Cột nhan_nguoi_3 đã có 30 nhãn do Codex đọc và điền theo yêu cầu bạn, có nguồn và lý do trong ghi_chu. Bạn cần tự đọc lại từng tin và xác nhận hoặc chỉnh nhãn để thực hiện phần gắn tay của lab. Người 1 và 2 vẫn cần gắn riêng. Đọc tin ở data/hand_label_sheet.csv rồi ghi vào work/3-labeling/hand-labels.csv. Khi nhóm chốt, giữ các nhãn ban đầu và phần ghi nguồn AI trong ghi_chu. Baseline Codex đã có trên nhánh, chỉ xem sau khi tự gắn xong.
 3. Tự kiểm 10 cặp người × video trong 2-metrics-dashboard.md. Bảng hiện là kiểm đọc của AI. Ghi người kiểm và số khớp thật.
 4. Sau khi có nhãn, chạy python work/build_report.py để cập nhật độ khớp từng cặp, khớp cả ba và bảng nhầm lẫn với baseline Codex. Phân tích lỗi stt 1–15 để sửa prompt, đóng băng rồi đo v2 trên stt 16–30. Các số này đang chờ nhãn người.
 5. Xác nhận công cụ AI có chế độ không dùng dữ liệu để huấn luyện theo yêu cầu lab. Đối chiếu AI hiện dùng cùng phân tích và có ghi giới hạn kiểm độc lập.
